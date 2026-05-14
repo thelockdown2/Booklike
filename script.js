@@ -1,10 +1,12 @@
-// script.js
+// ELEMENTS
 
 const startScreen = document.getElementById("startScreen");
 const openBook = document.getElementById("openBook");
 const music = document.getElementById("bgMusic");
+const liliesContainer = document.getElementById("lilies");
 
 // SONGS
+
 const songs = [
   "song1.mp3",
   "song2.mp3",
@@ -13,6 +15,7 @@ const songs = [
 ];
 
 // PAGE FLIP
+
 const pageFlip = new St.PageFlip(
   document.getElementById("book"),
   {
@@ -30,22 +33,28 @@ const pageFlip = new St.PageFlip(
 
 pageFlip.loadFromHTML(document.querySelectorAll(".page"));
 
-// START
-openBook.addEventListener("click", () => {
+// START BUTTON
 
-  startScreen.style.display = "none";
+openBook.addEventListener("click", async () => {
 
-  // PLAY FIRST SONG
+  startScreen.style.opacity = "0";
+
+  setTimeout(() => {
+    startScreen.style.display = "none";
+  }, 800);
+
   music.src = songs[0];
   music.volume = 0.5;
 
-  music.play().catch(() => {
-    console.log("Autoplay blocked.");
-  });
+  try{
+    await music.play();
+  } catch(err){
+    console.log(err);
+  }
 
 });
 
-// CHANGE MUSIC ON PAGE TURN
+// CHANGE SONGS ON PAGE FLIP
 
 pageFlip.on("flip", (e) => {
 
@@ -69,17 +78,17 @@ pageFlip.on("flip", (e) => {
 
 });
 
-// FADE SONG FUNCTION
+// SONG FADE
 
 function changeSong(index){
 
-  fadeOut(music, 500, () => {
+  fadeOut(music, 700, () => {
 
     music.src = songs[index];
 
     music.play();
 
-    fadeIn(music, 500);
+    fadeIn(music, 700);
 
   });
 
@@ -87,7 +96,9 @@ function changeSong(index){
 
 function fadeOut(audio, duration, callback){
 
-  let step = audio.volume / (duration / 50);
+  let steps = 30;
+  let stepTime = duration / steps;
+  let step = audio.volume / steps;
 
   let fade = setInterval(() => {
 
@@ -99,7 +110,7 @@ function fadeOut(audio, duration, callback){
       callback();
     }
 
-  }, 50);
+  }, stepTime);
 
 }
 
@@ -107,7 +118,9 @@ function fadeIn(audio, duration){
 
   audio.volume = 0;
 
-  let step = 0.5 / (duration / 50);
+  let steps = 30;
+  let stepTime = duration / steps;
+  let step = 0.5 / steps;
 
   let fade = setInterval(() => {
 
@@ -118,6 +131,32 @@ function fadeIn(audio, duration){
       clearInterval(fade);
     }
 
-  }, 50);
+  }, stepTime);
 
 }
+
+// FALLING LILIES
+
+function createLily(){
+
+  const lily = document.createElement("div");
+
+  lily.classList.add("lily");
+
+  lily.innerHTML = "🌸";
+
+  lily.style.left = Math.random() * window.innerWidth + "px";
+
+  lily.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+  lily.style.fontSize = (25 + Math.random() * 30) + "px";
+
+  liliesContainer.appendChild(lily);
+
+  setTimeout(() => {
+    lily.remove();
+  }, 12000);
+
+}
+
+setInterval(createLily, 500);
