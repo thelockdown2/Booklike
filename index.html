@@ -1,0 +1,86 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dream Book</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Page Flip Library -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop></audio>
+
+  <!-- START SCREEN -->
+  <div class="start-screen" id="startScreen">
+    <h1>Open The Book ✨</h1>
+    <button id="openBook">Open</button>
+  </div>
+
+  <!-- BOOK -->
+  <div class="book-container">
+    <div id="book">
+
+      <!-- PAGE 1 -->
+      <div class="page page1">
+        <div class="overlay"></div>
+        <div class="content">
+          <h1>Dreamy Feelings 🌸</h1>
+          <p>
+            Like soft petals floating in the sky,
+            some memories stay warm forever.
+          </p>
+        </div>
+      </div>
+
+      <!-- PAGE 2 -->
+      <div class="page page2">
+        <div class="overlay dark"></div>
+        <div class="content">
+          <h1>Midnight Thoughts 🌙</h1>
+          <p>
+            Stars shine brighter when the world grows quiet.
+          </p>
+        </div>
+      </div>
+
+      <!-- PAGE 3 -->
+      <div class="page page3">
+        <div class="overlay"></div>
+        <div class="content scrapbook">
+          <h1>Memories 📸</h1>
+
+          <div class="photos">
+            <div class="photo">Photo</div>
+            <div class="photo">Photo</div>
+            <div class="photo">Photo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 4 -->
+      <div class="page page4">
+        <div class="overlay"></div>
+        <div class="content">
+          <h1>The End ✨</h1>
+          <p>
+            Some stories never truly end.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
